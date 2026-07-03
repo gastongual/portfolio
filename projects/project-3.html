@@ -598,6 +598,7 @@
 
     // Page transitions
     requestAnimationFrame(() => document.body.classList.add('visible'));
+    window.addEventListener('pageshow', () => document.body.classList.add('visible'));
 
     document.querySelectorAll('a[href]').forEach(link => {
       link.addEventListener('click', e => {
