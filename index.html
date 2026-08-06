@@ -166,13 +166,27 @@
     }
 
     .awards-section.open .awards-expanded {
-      max-height: calc(100vh - 360px);
-      overflow-y: auto;
-      scrollbar-width: none;
       opacity: 1;
       padding-bottom: 16px;
     }
-    .awards-section.open .awards-expanded::-webkit-scrollbar { display: none; }
+
+    .awards-scroll-wrap {
+      scrollbar-width: none;
+    }
+    .awards-scroll-wrap::-webkit-scrollbar { display: none; }
+
+    .awards-fade-top, .awards-fade-bottom {
+      position: absolute;
+      left: 0; right: 0;
+      height: 40px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .awards-fade-top    { top: 0;    background: linear-gradient(to bottom, #f4f4f5, transparent); }
+    .awards-fade-bottom { bottom: 0; background: linear-gradient(to top,    #f4f4f5, transparent); }
+    body.dark .awards-fade-top    { background: linear-gradient(to bottom, #141414, transparent); }
+    body.dark .awards-fade-bottom { background: linear-gradient(to top,    #141414, transparent); }
 
     .awards-category {
       margin-top: 16px;
@@ -556,17 +570,18 @@
 
     <div class="awards-section">
       <p class="awards-title">Some shiny things.</p>
-      <ul class="awards-list">
-        <li>Agency of the Year Cannes 2023</li>
-        <li>Indy Agency of the Year Cannes 2023</li>
-        <li>Adweek Int. Agency of the Year 2023</li>
-        <li>Adweek Breakthrough Agency of the Year 2023</li>
-        <li>AdAge's B2B Campaign of the year 2022</li>
-        <li>Creative Data Campaign of the year 2023</li>
-        <li>Best Young Creative Team Arg. 2020</li>
-      </ul>
-
-      <div class="awards-expanded">
+      <div style="position:relative">
+        <div class="awards-scroll-wrap" id="awardsScrollWrap">
+          <ul class="awards-list">
+            <li>Agency of the Year Cannes 2023</li>
+            <li>Indy Agency of the Year Cannes 2023</li>
+            <li>Adweek Int. Agency of the Year 2023</li>
+            <li>Adweek Breakthrough Agency of the Year 2023</li>
+            <li>AdAge's B2B Campaign of the year 2022</li>
+            <li>Creative Data Campaign of the year 2023</li>
+            <li>Best Young Creative Team Arg. 2020</li>
+          </ul>
+          <div class="awards-expanded">
         <div class="awards-category">
           <p class="category-title">Cannes.</p>
           <ul class="awards-list">
@@ -613,6 +628,10 @@
             <li>2 x Gold</li>
           </ul>
         </div>
+      </div>
+        </div>
+        <div class="awards-fade-top"    id="awardsFadeTop"></div>
+        <div class="awards-fade-bottom" id="awardsFadeBottom"></div>
       </div>
     </div>
 
@@ -798,15 +817,15 @@
     window.addEventListener('resize', updateThumb);
     window.addEventListener('load', updateThumb);
 
-    // Forward scroll from left panel to right panel (but let awards-expanded scroll internally)
+    // Forward scroll from left panel to right panel (but let awards-scroll-wrap scroll internally)
     document.querySelector('.left').addEventListener('wheel', e => {
-      const awardsExpanded = document.querySelector('.awards-expanded');
-      if (awardsExpanded && awardsExpanded.contains(e.target)) {
-        const atTop    = awardsExpanded.scrollTop === 0 && e.deltaY < 0;
-        const atBottom = awardsExpanded.scrollTop + awardsExpanded.clientHeight >= awardsExpanded.scrollHeight - 2 && e.deltaY > 0;
+      const wrap = document.getElementById('awardsScrollWrap');
+      if (wrap && wrap.style.overflowY === 'auto' && wrap.contains(e.target)) {
+        const atTop    = wrap.scrollTop === 0 && e.deltaY < 0;
+        const atBottom = wrap.scrollTop + wrap.clientHeight >= wrap.scrollHeight - 2 && e.deltaY > 0;
         if (!atTop && !atBottom) {
           e.preventDefault();
-          awardsExpanded.scrollBy({ top: e.deltaY, behavior: 'auto' });
+          wrap.scrollBy({ top: e.deltaY, behavior: 'auto' });
           return;
         }
       }
@@ -854,7 +873,18 @@
     const heroTitle  = document.querySelector('.hero-title');
     const contactBox = document.querySelector('.contact-box');
     const expanded   = document.querySelector('.awards-expanded');
+    const scrollWrap = document.getElementById('awardsScrollWrap');
+    const fadeTop    = document.getElementById('awardsFadeTop');
+    const fadeBottom = document.getElementById('awardsFadeBottom');
     const easing     = 'cubic-bezier(0.5, 0, 0.5, 1)';
+
+    function updateFades() {
+      const atTop    = scrollWrap.scrollTop <= 1;
+      const atBottom = scrollWrap.scrollTop + scrollWrap.clientHeight >= scrollWrap.scrollHeight - 2;
+      fadeTop.style.opacity    = atTop    ? '0' : '1';
+      fadeBottom.style.opacity = atBottom ? '0' : '1';
+    }
+    scrollWrap.addEventListener('scroll', updateFades);
 
     function setTransition(el, props) {
       el.style.transition = props.map(p => `${p} 0.4s ${easing}`).join(', ');
@@ -895,8 +925,11 @@
           contactBox.style.opacity    = '0';
           contactBox.style.maxHeight  = '0px';
           contactBox.style.marginBottom = '0';
-          expanded.style.maxHeight    = Math.min(expandH, window.innerHeight - 360) + 'px';
-          expanded.style.opacity      = '1';
+          scrollWrap.style.overflowY = 'auto';
+          scrollWrap.style.maxHeight = (window.innerHeight - 200) + 'px';
+          expanded.style.maxHeight   = expandH + 'px';
+          expanded.style.opacity     = '1';
+          setTimeout(updateFades, 460);
         }));
 
       } else {
@@ -921,6 +954,13 @@
           expanded.style.maxHeight     = '0px';
           expanded.style.opacity       = '0';
         }));
+        setTimeout(() => {
+          scrollWrap.style.overflowY = '';
+          scrollWrap.style.maxHeight = '';
+          scrollWrap.scrollTop = 0;
+          fadeTop.style.opacity    = '0';
+          fadeBottom.style.opacity = '0';
+        }, 460);
       }
     });
   </script>
