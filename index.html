@@ -166,9 +166,13 @@
     }
 
     .awards-section.open .awards-expanded {
-      max-height: 600px;
+      max-height: calc(100vh - 360px);
+      overflow-y: auto;
+      scrollbar-width: none;
       opacity: 1;
+      padding-bottom: 16px;
     }
+    .awards-section.open .awards-expanded::-webkit-scrollbar { display: none; }
 
     .awards-category {
       margin-top: 16px;
@@ -794,8 +798,18 @@
     window.addEventListener('resize', updateThumb);
     window.addEventListener('load', updateThumb);
 
-    // Forward scroll from left panel to right panel
+    // Forward scroll from left panel to right panel (but let awards-expanded scroll internally)
     document.querySelector('.left').addEventListener('wheel', e => {
+      const awardsExpanded = document.querySelector('.awards-expanded');
+      if (awardsExpanded && awardsExpanded.contains(e.target)) {
+        const atTop    = awardsExpanded.scrollTop === 0 && e.deltaY < 0;
+        const atBottom = awardsExpanded.scrollTop + awardsExpanded.clientHeight >= awardsExpanded.scrollHeight - 2 && e.deltaY > 0;
+        if (!atTop && !atBottom) {
+          e.preventDefault();
+          awardsExpanded.scrollBy({ top: e.deltaY, behavior: 'auto' });
+          return;
+        }
+      }
       e.preventDefault();
       right.scrollBy({ top: e.deltaY, behavior: 'auto' });
     }, { passive: false });
@@ -881,12 +895,12 @@
           contactBox.style.opacity    = '0';
           contactBox.style.maxHeight  = '0px';
           contactBox.style.marginBottom = '0';
-          expanded.style.maxHeight    = expandH + 'px';
+          expanded.style.maxHeight    = Math.min(expandH, window.innerHeight - 360) + 'px';
           expanded.style.opacity      = '1';
         }));
 
       } else {
-        const expandH  = expanded.scrollHeight;
+        const expandH  = Math.round(expanded.getBoundingClientRect().height);
         const heroH    = heroTitle.scrollHeight || heroTitle.getAttribute('data-h');
         const contactH = contactBox.scrollHeight || contactBox.getAttribute('data-h');
 
