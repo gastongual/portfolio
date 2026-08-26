@@ -325,6 +325,8 @@
     body.dark .scroll-thumb { background: #444; }
     body.dark .image-card { background: #222; }
     body.dark .image-card .placeholder { background: #222; }
+    body.dark .hj-label { color: #555 !important; }
+    body.dark .hj-quote { color: #e8e8e8 !important; }
     body.dark .icon-moon { display: block; }
     body.dark .icon-sun  { display: none; }
 
@@ -488,8 +490,8 @@
       </div>
 
       <div style="padding:0 8px;">
-        <p style="font-size:13px;font-weight:300;color:#999;margin-bottom:16px;">The steps</p>
-        <p style="font-size:clamp(18px,2vw,30px);font-weight:500;line-height:1.1;letter-spacing:-0.5px;color:#231f20;max-width:60%;">We created a series of 5 videos showing the power on each step of a proper serve.</p>
+        <p class="hj-label" style="font-size:13px;font-weight:300;color:#999;margin-bottom:16px;">The steps</p>
+        <p class="hj-quote" style="font-size:clamp(18px,2vw,30px);font-weight:500;line-height:1.1;letter-spacing:-0.5px;color:#231f20;max-width:60%;">We created a series of 5 videos showing the power on each step of a proper serve.</p>
       </div>
 
       <div class="video-card" style="cursor:default;">
@@ -587,6 +589,26 @@
       }, { threshold: 0.3 });
       observer.observe(projectNav);
     }
+
+    // Fix iframe scroll capture: overlay lets the right panel scroll while hovering over videos.
+    // Clicking the overlay removes it temporarily so the user can interact with the video.
+    document.querySelectorAll('.video-card iframe').forEach(iframe => {
+      const card = iframe.closest('.video-card');
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position:absolute;inset:0;z-index:2;cursor:pointer;';
+      overlay.title = 'Click to interact with video';
+      overlay.addEventListener('wheel', e => {
+        e.stopPropagation();
+        right.scrollBy({ top: e.deltaY, behavior: 'auto' });
+      }, { passive: true });
+      overlay.addEventListener('click', () => {
+        overlay.style.pointerEvents = 'none';
+      });
+      card.addEventListener('mouseleave', () => {
+        overlay.style.pointerEvents = 'auto';
+      });
+      card.appendChild(overlay);
+    });
   </script>
 </body>
 </html>
