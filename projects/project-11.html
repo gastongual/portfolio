@@ -270,7 +270,7 @@
     .media-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 40px;
     }
 
     /* Video card */
@@ -324,6 +324,8 @@
     body.dark .btn-circle svg circle { stroke: #e8e8e8; }
     body.dark .scroll-thumb { background: #444; }
     body.dark .image-card { background: #222; }
+    body.dark .hj-label { color: #555 !important; }
+    body.dark .hj-quote { color: #e8e8e8 !important; }
     body.dark .image-card .placeholder { background: #222; }
     body.dark .icon-moon { display: block; }
     body.dark .icon-sun  { display: none; }
@@ -483,8 +485,39 @@
   <main class="right">
     <div class="media-stack">
 
+      <!-- 1. Main film -->
       <div class="video-card" style="cursor:default;">
         <iframe src="https://www.youtube.com/embed/ycLOJzy4BZQ" title="For The Love of Beer" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="width:100%;height:100%;display:block;"></iframe>
+      </div>
+
+      <!-- 2. Text + 1:1 looping video -->
+      <div style="display:flex;gap:16px;align-items:flex-end;">
+        <div style="flex:1;padding:0 8px;">
+          <p class="hj-label" style="font-size:13px;font-weight:300;color:#999;margin-bottom:16px;">Jeroen van Dijk.</p>
+          <p class="hj-quote" style="font-size:clamp(18px,2vw,30px);font-weight:500;line-height:1.1;letter-spacing:-0.5px;color:#231f20;">Dad, you always say:<br>beautiful things take time. So let's let a beer mature. Especially for you. Patience in a bottle. Good times in every glass. Cheers together later.</p>
+        </div>
+        <div class="video-card" style="cursor:default;flex:1;aspect-ratio:1/1;">
+          <video src="../Media/Hertog Jan/HJ_GP_1-1.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        </div>
+      </div>
+
+      <!-- 3. Two vertical social videos with controls + text on right -->
+      <div style="display:flex;gap:16px;align-items:flex-end;">
+        <div class="video-card" style="width:35%;aspect-ratio:9/16;">
+          <video src="../Media/Hertog Jan/Socials_60s_1.mp4" controls playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        </div>
+        <div class="video-card" style="width:35%;aspect-ratio:9/16;">
+          <video src="../Media/Hertog Jan/Social_1_1.mp4" controls playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        </div>
+        <div style="flex:1;padding:0 8px;">
+          <p class="hj-label" style="font-size:13px;font-weight:300;color:#999;margin-bottom:16px;">Social</p>
+          <p class="hj-quote" style="font-size:clamp(18px,2vw,30px);font-weight:500;line-height:1.1;letter-spacing:-0.5px;color:#231f20;">We took the best messages and invited them to talk about it.</p>
+        </div>
+      </div>
+
+      <!-- 4. Second YouTube video -->
+      <div class="video-card" style="cursor:default;">
+        <iframe src="https://www.youtube.com/embed/u7jPZK33-CE" title="For The Love of Beer" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="width:100%;height:100%;display:block;"></iframe>
       </div>
 
     </div>
