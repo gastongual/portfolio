@@ -66,7 +66,9 @@
       "Bash(cp \"Ranking Icons-11.svg\" \"Rank-Same.svg\")",
       "Bash(node -e ' *)",
       "Bash(cp \"/Users/gasti/Documents/CUENTAS/GASTON/Hertog Carpeta/Hertog-KV.jpg\" \"/Users/gasti/Documents/CUENTAS/GASTON/Portfolio/thumbnails/Hertog-KV.jpg\")",
-      "Bash(cp \"/Users/gasti/Documents/CUENTAS/GASTON/Gentlemen Carpeta/Gentlemen-KV.jpg\" \"/Users/gasti/Documents/CUENTAS/GASTON/Portfolio/thumbnails/Gentlemen-KV.jpg\")"
+      "Bash(cp \"/Users/gasti/Documents/CUENTAS/GASTON/Gentlemen Carpeta/Gentlemen-KV.jpg\" \"/Users/gasti/Documents/CUENTAS/GASTON/Portfolio/thumbnails/Gentlemen-KV.jpg\")",
+      "Bash(gh run *)",
+      "Bash(gh api *)"
     ]
   }
 }
